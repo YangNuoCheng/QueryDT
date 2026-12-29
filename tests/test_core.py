@@ -329,6 +329,7 @@ class DemoTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(result.stdout.count("PASS"), 2)
         sweep = result.stdout.split("[3/3]")[1].splitlines()
+        self.assertIn("sent, answered: totals per scene; others: means per frame", sweep[0])
         self.assertEqual(sweep[1].split(),
                          "R sent answered staleness[frames] DL RB UL RB".split())
         self.assertEqual([len(row.split()) for row in sweep[2:6]], [6] * 4)

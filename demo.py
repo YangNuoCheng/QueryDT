@@ -526,7 +526,8 @@ def main() -> int:
     print("frame  top (score)  sent  h=0/1/2  answered  DL RB   UL RB    staleness  ADE[m]")
     run_scene(scenes[0], module, estimator, shown, verbose=True)
 
-    print(f"\n[3/3] RB sweep, mean of {NUM_SCENES} scenes x {NUM_FRAMES - 1} frames")
+    print(f"\n[3/3] RB sweep, {NUM_SCENES} scenes x {NUM_FRAMES - 1} frames "
+          "(sent, answered: totals per scene; others: means per frame)")
     print("  R  sent  answered  staleness[frames]  DL RB  UL RB")
     answered, staleness = [], []
     for r_pool in RB_BUDGETS:

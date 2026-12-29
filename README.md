@@ -69,7 +69,7 @@ Output of `python demo.py` on a busy laptop CPU (Python 3.11, PyTorch 2.16). The
 
 ```text
 [1/3] Training on synthetic tracks (CPU)
-      done in 155 s, held-out rank correlation of Q_psi with the offline sensitivity: 0.64
+      done in 108 s, held-out rank correlation of Q_psi with the offline sensitivity: 0.64
 
 [2/3] Closed loop, scene 0, R = 6 RBs per direction, 4 vehicles, 12 obstacles
 frame  top (score)  sent  h=0/1/2  answered  DL RB   UL RB    staleness  ADE[m]
@@ -83,7 +83,7 @@ frame  top (score)  sent  h=0/1/2  answered  DL RB   UL RB    staleness  ADE[m]
    20    4 ( 3.94)     5    5/0/0         5    6/6     4/6         1.17    1.52
    25    4 ( 4.32)     5    5/0/0         5    6/6     4/6         0.92    1.62
 
-[3/3] RB sweep, mean of 3 scenes x 29 frames
+[3/3] RB sweep, 3 scenes x 29 frames (sent, answered: totals per scene; others: means per frame)
   R  sent  answered  staleness[frames]  DL RB  UL RB
   4    93        89               2.55    4.0    3.0
   6   151       149               1.25    6.0    4.2
@@ -96,9 +96,10 @@ CHECK mean staleness falls with R:  PASS
 
 How to read it:
 
-- `sent` and `answered` count queries. `h=0/1/2` splits the sent queries by response horizon in frames.
+- `sent` and `answered` count queries: per frame in [2/3], and in total over the 29 frames of a scene in [3/3]. `h=0/1/2` splits the sent queries by response horizon in frames.
 - `staleness` is the mean number of frames since the last refresh of an obstacle.
-- `DL RB` and `UL RB` are the RBs used per direction, out of the pool R.
+- `DL RB` and `UL RB` are the RBs used per direction in a frame, out of the pool R.
+- All sweep values are averaged over the three scenes; `staleness`, `DL RB` and `UL RB` are also averaged over the frames.
 - `ADE` is the mean displacement error of the DT's predicted trajectories in that frame. It only traces the toy scene.
 
 The demo checks that answered queries rise and that mean staleness falls as R grows. The sweep therefore lists scheduling metrics only. It does not evaluate prediction or planning accuracy: `ADE` is **not** monotone in R in this toy world, where small networks are trained briefly and the sweep averages only three scenes. In the frames printed above every query uses h = 0; the unit tests cover h > 0. The printed numbers are synthetic and are not results of the paper.
